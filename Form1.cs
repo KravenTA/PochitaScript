@@ -1,12 +1,13 @@
 using Antlr4.Runtime;
 using Antlr4.Runtime.Tree;
 using System.Data;
+using System.Linq;
 
 namespace PochitaScript
 {
-    public partial class Form1 : Form
+    public partial class FormPochita : Form
     {
-        public Form1()
+        public FormPochita()
         {
             InitializeComponent();
 
@@ -19,8 +20,9 @@ namespace PochitaScript
         private void ConfigurarTablas()
         {
             dataGridViewTokens.Columns.Clear();
-            dataGridViewTokens.Columns.Add("Lexema", "Lexema");
-            dataGridViewTokens.Columns.Add("Token", "Token");
+            dataGridViewTokens.Columns.Add("Identificador", "Identificador");
+            dataGridViewTokens.Columns.Add("Tipo", "Tipo");
+            dataGridViewTokens.Columns.Add("Valor", "Valor");
             dataGridViewTokens.Columns.Add("Linea", "Línea");
             dataGridViewTokens.Columns.Add("Columna", "Columna");
 
@@ -32,6 +34,15 @@ namespace PochitaScript
 
             dataGridViewTokens.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridViewErrores.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            dataGridViewTokens.AllowUserToAddRows = false;
+            dataGridViewErrores.AllowUserToAddRows = false;
+
+            dataGridViewTokens.ReadOnly = true;
+            dataGridViewErrores.ReadOnly = true;
+
+            dataGridViewTokens.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridViewErrores.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         }
 
         private void buttonCompilar_Click(object sender, EventArgs e)
@@ -73,7 +84,11 @@ namespace PochitaScript
                 MostrarErroresSintacticos(manejadorErrores);
                 MostrarArbol(arbol, parser);
 
-                if (dataGridViewErrores.Rows.Count == 0)
+                int cantidadErrores = dataGridViewErrores.Rows
+                    .Cast<DataGridViewRow>()
+                    .Count(fila => !fila.IsNewRow);
+
+                if (cantidadErrores == 0)
                 {
                     MessageBox.Show("Compilación finalizada correctamente.", "PochitaScript",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -93,22 +108,16 @@ namespace PochitaScript
 
         private void MostrarTokens(CommonTokenStream tokenStream, PochitaScriptLexer lexer)
         {
-            foreach (IToken token in tokenStream.GetTokens())
+            var tokens = tokenStream.GetTokens().ToList();
+
+            for (int i = 0; i < tokens.Count; i++)
             {
+                IToken token = tokens[i];
+
                 if (token.Type == TokenConstants.EOF)
                     continue;
 
-                string nombreToken = lexer.Vocabulary.GetSymbolicName(token.Type);
-
-                if (string.IsNullOrEmpty(nombreToken))
-                    nombreToken = lexer.Vocabulary.GetLiteralName(token.Type);
-
-                dataGridViewTokens.Rows.Add(
-                    token.Text,
-                    nombreToken,
-                    token.Line,
-                    token.Column + 1
-                );
+                string nombreToken = lexer.Vocabulary.GetSymbolicName(token.Type) ?? "";
 
                 if (nombreToken == "ERROR")
                 {
@@ -118,9 +127,70 @@ namespace PochitaScript
                         token.Column + 1,
                         $"Carácter o símbolo no reconocido: {token.Text}"
                     );
+
+                    continue;
+                }
+
+                if (EsTipoDato(nombreToken))
+                {
+                    if (i + 1 < tokens.Count)
+                    {
+                        IToken tokenIdentificador = tokens[i + 1];
+                        string tokenSiguiente = lexer.Vocabulary.GetSymbolicName(tokenIdentificador.Type) ?? "";
+
+                        if (tokenSiguiente == "ID")
+                        {
+                            string identificador = tokenIdentificador.Text ?? "";
+                            string tipo = token.Text ?? "";
+                            string valor = ObtenerValorDeclarado(tokens, i + 2, lexer);
+
+                            dataGridViewTokens.Rows.Add(
+                                identificador,
+                                tipo,
+                                valor,
+                                tokenIdentificador.Line,
+                                tokenIdentificador.Column + 1
+                            );
+                        }
+                    }
                 }
             }
         }
+
+        private bool EsTipoDato(string nombreToken)
+        {
+            return nombreToken == "DENJI"
+                || nombreToken == "MAKIMA"
+                || nombreToken == "NAYUTA"
+                || nombreToken == "DEVIL";
+        }
+
+        private string ObtenerValorDeclarado(List<IToken> tokens, int posicionInicial, PochitaScriptLexer lexer)
+        {
+            if (posicionInicial >= tokens.Count)
+                return "";
+
+            string tokenAsignacion = lexer.Vocabulary.GetSymbolicName(tokens[posicionInicial].Type) ?? "";
+
+            if (tokenAsignacion != "ASIGNACION")
+                return "";
+
+            List<string> partesValor = new List<string>();
+
+            for (int i = posicionInicial + 1; i < tokens.Count; i++)
+            {
+                string nombreToken = lexer.Vocabulary.GetSymbolicName(tokens[i].Type) ?? "";
+
+                if (nombreToken == "PUNTO_COMA" || tokens[i].Type == TokenConstants.EOF)
+                    break;
+
+                partesValor.Add(tokens[i].Text ?? "");
+            }
+
+            return string.Join(" ", partesValor);
+        }
+
+
 
         private void MostrarErroresSintacticos(ManejadorErrores manejadorErrores)
         {
@@ -162,6 +232,11 @@ namespace PochitaScript
             dataGridViewErrores.Rows.Clear();
             treeViewArbol.Nodes.Clear();
         }
+
+        private void FormPochita_Load(object sender, EventArgs e)
+        {
+        }
+
     }
 
     public class ManejadorErrores : BaseErrorListener

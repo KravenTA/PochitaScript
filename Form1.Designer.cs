@@ -1,6 +1,6 @@
 ﻿namespace PochitaScript
 {
-    partial class Form1
+    partial class FormPochita
     {
         /// <summary>
         ///  Required designer variable.
@@ -29,15 +29,15 @@
         private void InitializeComponent()
         {
             splitContainerInterfaz = new SplitContainer();
+            buttonLimpiar = new Button();
+            buttonCompilar = new Button();
             richTextBoxCodigoFuente = new RichTextBox();
             tabControlTEA = new TabControl();
             tabPage1 = new TabPage();
-            tabPage2 = new TabPage();
-            tabPageTEA = new TabPage();
-            buttonCompilar = new Button();
-            buttonLimpiar = new Button();
             dataGridViewTokens = new DataGridView();
+            tabPage2 = new TabPage();
             dataGridViewErrores = new DataGridView();
+            tabPageTEA = new TabPage();
             treeViewArbol = new TreeView();
             ((System.ComponentModel.ISupportInitialize)splitContainerInterfaz).BeginInit();
             splitContainerInterfaz.Panel1.SuspendLayout();
@@ -45,10 +45,10 @@
             splitContainerInterfaz.SuspendLayout();
             tabControlTEA.SuspendLayout();
             tabPage1.SuspendLayout();
-            tabPage2.SuspendLayout();
-            tabPageTEA.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewTokens).BeginInit();
+            tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewErrores).BeginInit();
+            tabPageTEA.SuspendLayout();
             SuspendLayout();
             // 
             // splitContainerInterfaz
@@ -70,6 +70,24 @@
             splitContainerInterfaz.Size = new Size(1400, 727);
             splitContainerInterfaz.SplitterDistance = 429;
             splitContainerInterfaz.TabIndex = 0;
+            // 
+            // buttonLimpiar
+            // 
+            buttonLimpiar.Location = new Point(112, 22);
+            buttonLimpiar.Name = "buttonLimpiar";
+            buttonLimpiar.Size = new Size(94, 29);
+            buttonLimpiar.TabIndex = 2;
+            buttonLimpiar.Text = "Limpiar";
+            buttonLimpiar.UseVisualStyleBackColor = true;
+            // 
+            // buttonCompilar
+            // 
+            buttonCompilar.Location = new Point(12, 22);
+            buttonCompilar.Name = "buttonCompilar";
+            buttonCompilar.Size = new Size(94, 29);
+            buttonCompilar.TabIndex = 1;
+            buttonCompilar.Text = "Compilar";
+            buttonCompilar.UseVisualStyleBackColor = true;
             // 
             // richTextBoxCodigoFuente
             // 
@@ -103,6 +121,16 @@
             tabPage1.Text = "Tokens";
             tabPage1.UseVisualStyleBackColor = true;
             // 
+            // dataGridViewTokens
+            // 
+            dataGridViewTokens.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewTokens.Dock = DockStyle.Fill;
+            dataGridViewTokens.Location = new Point(3, 3);
+            dataGridViewTokens.Name = "dataGridViewTokens";
+            dataGridViewTokens.RowHeadersWidth = 51;
+            dataGridViewTokens.Size = new Size(1386, 255);
+            dataGridViewTokens.TabIndex = 0;
+            // 
             // tabPage2
             // 
             tabPage2.Controls.Add(dataGridViewErrores);
@@ -113,6 +141,16 @@
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Errores";
             tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // dataGridViewErrores
+            // 
+            dataGridViewErrores.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewErrores.Dock = DockStyle.Fill;
+            dataGridViewErrores.Location = new Point(3, 3);
+            dataGridViewErrores.Name = "dataGridViewErrores";
+            dataGridViewErrores.RowHeadersWidth = 51;
+            dataGridViewErrores.Size = new Size(1386, 255);
+            dataGridViewErrores.TabIndex = 0;
             // 
             // tabPageTEA
             // 
@@ -125,44 +163,6 @@
             tabPageTEA.Text = "Arbol";
             tabPageTEA.UseVisualStyleBackColor = true;
             // 
-            // buttonCompilar
-            // 
-            buttonCompilar.Location = new Point(12, 22);
-            buttonCompilar.Name = "buttonCompilar";
-            buttonCompilar.Size = new Size(94, 29);
-            buttonCompilar.TabIndex = 1;
-            buttonCompilar.Text = "Compilar";
-            buttonCompilar.UseVisualStyleBackColor = true;
-            // 
-            // buttonLimpiar
-            // 
-            buttonLimpiar.Location = new Point(112, 22);
-            buttonLimpiar.Name = "buttonLimpiar";
-            buttonLimpiar.Size = new Size(94, 29);
-            buttonLimpiar.TabIndex = 2;
-            buttonLimpiar.Text = "Limpiar";
-            buttonLimpiar.UseVisualStyleBackColor = true;
-            // 
-            // dataGridViewTokens
-            // 
-            dataGridViewTokens.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewTokens.Dock = DockStyle.Fill;
-            dataGridViewTokens.Location = new Point(3, 3);
-            dataGridViewTokens.Name = "dataGridViewTokens";
-            dataGridViewTokens.RowHeadersWidth = 51;
-            dataGridViewTokens.Size = new Size(1386, 255);
-            dataGridViewTokens.TabIndex = 0;
-            // 
-            // dataGridViewErrores
-            // 
-            dataGridViewErrores.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewErrores.Dock = DockStyle.Fill;
-            dataGridViewErrores.Location = new Point(3, 3);
-            dataGridViewErrores.Name = "dataGridViewErrores";
-            dataGridViewErrores.RowHeadersWidth = 51;
-            dataGridViewErrores.Size = new Size(1386, 255);
-            dataGridViewErrores.TabIndex = 0;
-            // 
             // treeViewArbol
             // 
             treeViewArbol.Dock = DockStyle.Fill;
@@ -171,24 +171,25 @@
             treeViewArbol.Size = new Size(1386, 255);
             treeViewArbol.TabIndex = 0;
             // 
-            // Form1
+            // FormPochita
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1400, 727);
             Controls.Add(splitContainerInterfaz);
-            Name = "Form1";
-            Text = "Form1";
+            Name = "FormPochita";
+            Text = "PochitaScript";
+            Load += FormPochita_Load;
             splitContainerInterfaz.Panel1.ResumeLayout(false);
             splitContainerInterfaz.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainerInterfaz).EndInit();
             splitContainerInterfaz.ResumeLayout(false);
             tabControlTEA.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
-            tabPage2.ResumeLayout(false);
-            tabPageTEA.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewTokens).EndInit();
+            tabPage2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewErrores).EndInit();
+            tabPageTEA.ResumeLayout(false);
             ResumeLayout(false);
         }
 
