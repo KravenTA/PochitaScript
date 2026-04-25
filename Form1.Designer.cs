@@ -39,6 +39,8 @@
             dataGridViewErrores = new DataGridView();
             tabPageTEA = new TabPage();
             treeViewArbol = new TreeView();
+            panelBotones = new Panel();
+            tableLayoutPanelEditor = new TableLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)splitContainerInterfaz).BeginInit();
             splitContainerInterfaz.Panel1.SuspendLayout();
             splitContainerInterfaz.Panel2.SuspendLayout();
@@ -49,6 +51,8 @@
             tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewErrores).BeginInit();
             tabPageTEA.SuspendLayout();
+            panelBotones.SuspendLayout();
+            tableLayoutPanelEditor.SuspendLayout();
             SuspendLayout();
             // 
             // splitContainerInterfaz
@@ -60,9 +64,7 @@
             // 
             // splitContainerInterfaz.Panel1
             // 
-            splitContainerInterfaz.Panel1.Controls.Add(buttonLimpiar);
-            splitContainerInterfaz.Panel1.Controls.Add(buttonCompilar);
-            splitContainerInterfaz.Panel1.Controls.Add(richTextBoxCodigoFuente);
+            splitContainerInterfaz.Panel1.Controls.Add(tableLayoutPanelEditor);
             // 
             // splitContainerInterfaz.Panel2
             // 
@@ -73,7 +75,7 @@
             // 
             // buttonLimpiar
             // 
-            buttonLimpiar.Location = new Point(112, 22);
+            buttonLimpiar.Location = new Point(103, 3);
             buttonLimpiar.Name = "buttonLimpiar";
             buttonLimpiar.Size = new Size(94, 29);
             buttonLimpiar.TabIndex = 2;
@@ -82,7 +84,7 @@
             // 
             // buttonCompilar
             // 
-            buttonCompilar.Location = new Point(12, 22);
+            buttonCompilar.Location = new Point(3, 3);
             buttonCompilar.Name = "buttonCompilar";
             buttonCompilar.Size = new Size(94, 29);
             buttonCompilar.TabIndex = 1;
@@ -91,10 +93,10 @@
             // 
             // richTextBoxCodigoFuente
             // 
-            richTextBoxCodigoFuente.Dock = DockStyle.Bottom;
-            richTextBoxCodigoFuente.Location = new Point(0, 57);
+            richTextBoxCodigoFuente.Dock = DockStyle.Fill;
+            richTextBoxCodigoFuente.Location = new Point(3, 43);
             richTextBoxCodigoFuente.Name = "richTextBoxCodigoFuente";
-            richTextBoxCodigoFuente.Size = new Size(1400, 372);
+            richTextBoxCodigoFuente.Size = new Size(1394, 383);
             richTextBoxCodigoFuente.TabIndex = 0;
             richTextBoxCodigoFuente.Text = "";
             // 
@@ -171,6 +173,31 @@
             treeViewArbol.Size = new Size(1386, 255);
             treeViewArbol.TabIndex = 0;
             // 
+            // panelBotones
+            // 
+            panelBotones.Controls.Add(buttonCompilar);
+            panelBotones.Controls.Add(buttonLimpiar);
+            panelBotones.Dock = DockStyle.Fill;
+            panelBotones.Location = new Point(3, 3);
+            panelBotones.Name = "panelBotones";
+            panelBotones.Size = new Size(1394, 34);
+            panelBotones.TabIndex = 3;
+            // 
+            // tableLayoutPanelEditor
+            // 
+            tableLayoutPanelEditor.ColumnCount = 1;
+            tableLayoutPanelEditor.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanelEditor.Controls.Add(panelBotones, 0, 0);
+            tableLayoutPanelEditor.Controls.Add(richTextBoxCodigoFuente, 0, 1);
+            tableLayoutPanelEditor.Dock = DockStyle.Fill;
+            tableLayoutPanelEditor.Location = new Point(0, 0);
+            tableLayoutPanelEditor.Name = "tableLayoutPanelEditor";
+            tableLayoutPanelEditor.RowCount = 2;
+            tableLayoutPanelEditor.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
+            tableLayoutPanelEditor.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanelEditor.Size = new Size(1400, 429);
+            tableLayoutPanelEditor.TabIndex = 4;
+            // 
             // FormPochita
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -190,6 +217,8 @@
             tabPage2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewErrores).EndInit();
             tabPageTEA.ResumeLayout(false);
+            panelBotones.ResumeLayout(false);
+            tableLayoutPanelEditor.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -206,5 +235,7 @@
         private DataGridView dataGridViewTokens;
         private DataGridView dataGridViewErrores;
         private TreeView treeViewArbol;
+        private TableLayoutPanel tableLayoutPanelEditor;
+        private Panel panelBotones;
     }
 }
