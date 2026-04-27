@@ -19,6 +19,7 @@ namespace PochitaScript
 
         private void ConfigurarTablas()
         {
+
             dataGridViewTokens.Columns.Clear();
             dataGridViewTokens.Columns.Add("Identificador", "Identificador");
             dataGridViewTokens.Columns.Add("Tipo", "Tipo");
@@ -26,23 +27,50 @@ namespace PochitaScript
             dataGridViewTokens.Columns.Add("Linea", "Línea");
             dataGridViewTokens.Columns.Add("Columna", "Columna");
 
+            dataGridViewTokens.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+
+            dataGridViewTokens.Columns["Identificador"].Width = 180;
+            dataGridViewTokens.Columns["Tipo"].Width = 120;
+            dataGridViewTokens.Columns["Linea"].Width = 80;
+            dataGridViewTokens.Columns["Columna"].Width = 90;
+
+            dataGridViewTokens.Columns["Valor"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewTokens.Columns["Valor"].MinimumWidth = 250;
+
+            dataGridViewTokens.Columns["Valor"].DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dataGridViewTokens.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+
+            dataGridViewTokens.ShowCellToolTips = true;
+
+            dataGridViewTokens.AllowUserToAddRows = false;
+            dataGridViewTokens.ReadOnly = true;
+            dataGridViewTokens.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridViewTokens.RowHeadersVisible = false;
+
             dataGridViewErrores.Columns.Clear();
             dataGridViewErrores.Columns.Add("Tipo", "Tipo");
             dataGridViewErrores.Columns.Add("Linea", "Línea");
             dataGridViewErrores.Columns.Add("Columna", "Columna");
             dataGridViewErrores.Columns.Add("Descripcion", "Descripción");
 
-            dataGridViewTokens.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridViewErrores.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridViewErrores.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
 
-            dataGridViewTokens.AllowUserToAddRows = false;
+            dataGridViewErrores.Columns["Tipo"].Width = 130;
+            dataGridViewErrores.Columns["Linea"].Width = 80;
+            dataGridViewErrores.Columns["Columna"].Width = 90;
+
+            dataGridViewErrores.Columns["Descripcion"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewErrores.Columns["Descripcion"].MinimumWidth = 500;
+
+            dataGridViewErrores.Columns["Descripcion"].DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dataGridViewErrores.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+
+            dataGridViewErrores.ShowCellToolTips = true;
+
             dataGridViewErrores.AllowUserToAddRows = false;
-
-            dataGridViewTokens.ReadOnly = true;
             dataGridViewErrores.ReadOnly = true;
-
-            dataGridViewTokens.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridViewErrores.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridViewErrores.RowHeadersVisible = false;
         }
 
         private void buttonCompilar_Click(object sender, EventArgs e)
@@ -121,12 +149,16 @@ namespace PochitaScript
 
                 if (nombreToken == "ERROR")
                 {
-                    dataGridViewErrores.Rows.Add(
+                    string descripcionError = $"Carácter o símbolo no reconocido: {token.Text}";
+
+                    int fila = dataGridViewErrores.Rows.Add(
                         "Léxico",
                         token.Line,
                         token.Column + 1,
-                        $"Carácter o símbolo no reconocido: {token.Text}"
+                        descripcionError
                     );
+
+                    dataGridViewErrores.Rows[fila].Cells["Descripcion"].ToolTipText = descripcionError;
 
                     continue;
                 }
@@ -144,13 +176,17 @@ namespace PochitaScript
                             string tipo = token.Text ?? "";
                             string valor = ObtenerValorDeclarado(tokens, i + 2, lexer);
 
-                            dataGridViewTokens.Rows.Add(
+                            int fila = dataGridViewTokens.Rows.Add(
                                 identificador,
                                 tipo,
                                 valor,
                                 tokenIdentificador.Line,
                                 tokenIdentificador.Column + 1
                             );
+
+                            dataGridViewTokens.Rows[fila].Cells["Identificador"].ToolTipText = identificador;
+                            dataGridViewTokens.Rows[fila].Cells["Tipo"].ToolTipText = tipo;
+                            dataGridViewTokens.Rows[fila].Cells["Valor"].ToolTipText = valor;
                         }
                     }
                 }
@@ -190,18 +226,18 @@ namespace PochitaScript
             return string.Join(" ", partesValor);
         }
 
-
-
         private void MostrarErroresSintacticos(ManejadorErrores manejadorErrores)
         {
             foreach (var error in manejadorErrores.Errores)
             {
-                dataGridViewErrores.Rows.Add(
+                int fila = dataGridViewErrores.Rows.Add(
                     "Sintáctico",
                     error.Linea,
                     error.Columna,
                     error.Descripcion
                 );
+
+                dataGridViewErrores.Rows[fila].Cells["Descripcion"].ToolTipText = error.Descripcion;
             }
         }
 
@@ -236,7 +272,6 @@ namespace PochitaScript
         private void FormPochita_Load(object sender, EventArgs e)
         {
         }
-
     }
 
     public class ManejadorErrores : BaseErrorListener
