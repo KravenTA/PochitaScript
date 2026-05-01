@@ -82,9 +82,17 @@ retorno
     : QUANXI expresion PUNTO_COMA
     ;
 
+// =========================
+// CONDICIONES
+// =========================
+
 condicion
-    : expresion operadorComparacion expresion
-      (operadorLogico expresion operadorComparacion expresion)*
+    : expresionComparativa (operadorLogico expresionComparativa)*
+    ;
+
+expresionComparativa
+    : NOT? expresion operadorComparacion expresion
+    | NOT? expresion
     ;
 
 operadorComparacion
@@ -100,6 +108,10 @@ operadorLogico
     : AND
     | OR
     ;
+
+// =========================
+// EXPRESIONES
+// =========================
 
 expresion
     : termino ((SUMA | RESTA | MULTIPLICACION | DIVISION) termino)*
